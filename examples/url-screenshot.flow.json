@@ -8,7 +8,7 @@
     "status": "active",
     "trigger": "manual",
     "accountability": "all",
-    "options": { "collections": [] }
+    "options": { "collections": ["directus_files"] }
   },
   "operations": [
     {
