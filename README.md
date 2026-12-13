@@ -52,7 +52,19 @@ DIRECTUS_TOKEN=<admin static token> \
 node examples/import.mjs pdf-from-template.flow.json
 ```
 
-It prints the flow's admin URL when done. Open it, set your API key (or the `POLYDOC_API_KEY` env var), and run.
+It prints the flow's admin URL when done. Open it and set your API key (or the `POLYDOC_API_KEY` env var).
+
+`url-screenshot` and `pdf-from-template` use a manual trigger, and a manual flow needs at least one collection: with none, Directus shows no button and answers its trigger with 403. Both examples are bound to `directus_files`, so they run through the API right after import:
+
+```bash
+curl -X POST "$DIRECTUS_URL/flows/trigger/<flow id>" \
+  -H "Authorization: Bearer $DIRECTUS_TOKEN" -H "Content-Type: application/json" \
+  -d '{"collection":"directus_files","keys":["<any file id>"]}'
+```
+
+Directus shows no Flows panel in the File Library, so `directus_files` gives no button. For a button, add one of your own collections in the trigger's settings: the flow then shows in the **Flows** panel of that collection in the Content module.
+
+In `pdf-from-template`, replace the template ID `xxx-xxx` with one of yours first. Until then the run fails with "Template with ID xxx-xxx not found".
 
 ## Development
 
