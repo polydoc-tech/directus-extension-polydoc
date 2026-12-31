@@ -1,6 +1,6 @@
 # directus-extension-polydoc
 
-A [Directus](https://directus.io) Flow **operation** for [PolyDoc](https://polydoc.tech), a REST API that converts HTML or URLs to **PDF**, captures **screenshots**, and generates EU-compliant **e-invoices** (Factur-X / ZUGFeRD hybrid PDF/A-3).
+A [Directus](https://directus.io) Flow **operation** for [PolyDoc](https://polydoc.tech), a REST API that converts HTML or URLs to **PDF**, captures **screenshots**, and generates **e-invoices** (Factur-X / ZUGFeRD hybrid PDF/A-3).
 
 One operation, three use cases:
 
