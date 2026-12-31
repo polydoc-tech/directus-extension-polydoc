@@ -1,4 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>polydoc-tech/renovate-config"]
+  "extends": ["github>polydoc-tech/renovate-config"],
+  "packageRules": [
+    {
+      "description": "Raise the range of an npm override instead of updating only the lock. An override that is not also a dependency fails a lock-only update: Renovate passes the new version to npm as an argument, and npm stops with EOVERRIDE because that argument conflicts with the override.",
+      "matchDepTypes": ["overrides"],
+      "rangeStrategy": "bump"
+    }
+  ]
 }
