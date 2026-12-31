@@ -54,7 +54,7 @@ export default defineOperationApp({
   id: 'polydoc',
   name: 'PolyDoc',
   icon: 'picture_as_pdf',
-  description: 'Convert HTML or URLs to PDF, capture screenshots, and generate EU e-invoices.',
+  description: 'Convert HTML or URLs to PDF, including tagged PDFs, and capture screenshots.',
   overview: ({ operation, sourceType, deliveryMode }) => [
     { label: 'Operation', text: String(operation ?? 'pdf') },
     { label: 'Source', text: String(sourceType ?? 'url') },
